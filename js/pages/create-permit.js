@@ -168,6 +168,9 @@ function clearCapture() {
 // STEP 2: JOB DETAILS
 // ============================================
 function renderStep2(data) {
+  const today = new Date().toISOString().split('T')[0];
+  const selectedWorkers = data.workers || [];
+
   return `
     <div style="display:flex;flex-direction:column;gap:var(--space-4)">
       <div class="form-group">
@@ -195,6 +198,17 @@ function renderStep2(data) {
 
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3)">
         <div class="form-group">
+          <label class="form-label">Start Date <span class="required-star">*</span></label>
+          <input class="form-input" type="date" value="${data.startDate || today}" onchange="saveWizardField('startDate', this.value)" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">End Date <span class="required-star">*</span></label>
+          <input class="form-input" type="date" value="${data.endDate || today}" onchange="saveWizardField('endDate', this.value)" />
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3)">
+        <div class="form-group">
           <label class="form-label">Start Time</label>
           <input class="form-input" type="time" value="${data.startTime || '08:00'}" onchange="saveWizardField('startTime', this.value)" />
         </div>
@@ -203,14 +217,70 @@ function renderStep2(data) {
           <input class="form-input" type="time" value="${data.endTime || '17:00'}" onchange="saveWizardField('endTime', this.value)" />
         </div>
       </div>
+
+      <!-- Workers Multi-Select -->
+      <div class="form-group">
+        <label class="form-label">Workers Assigned</label>
+        <p style="font-size:var(--font-size-xs);color:var(--text-muted);margin-bottom:var(--space-2)">Select all workers who will carry out this work</p>
+        
+        ${selectedWorkers.length > 0 ? `
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:var(--space-2)">
+            ${selectedWorkers.map(id => {
+    const w = PTW_DATA.workers.find(x => x.id === id);
+    return w ? `
+                <span style="display:inline-flex;align-items:center;gap:6px;background:var(--brand-primary);color:white;padding:4px 10px;border-radius:20px;font-size:var(--font-size-xs);font-weight:600">
+                  ${w.name}
+                  <button onclick="toggleWorker('${w.id}')" style="background:none;border:none;cursor:pointer;color:white;display:flex;align-items:center;padding:0;line-height:1">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" width="12" height="12"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                  </button>
+                </span>
+              ` : '';
+  }).join('')}
+          </div>
+        ` : ''}
+
+        <div style="border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden">
+          ${PTW_DATA.workers.map((w, i) => {
+    const isSelected = selectedWorkers.includes(w.id);
+    return `
+              <label style="display:flex;align-items:center;gap:12px;padding:10px 14px;cursor:pointer;background:${isSelected ? 'rgba(30,90,95,0.08)' : 'transparent'};border-bottom:${i < PTW_DATA.workers.length - 1 ? '1px solid var(--border)' : 'none'};transition:background 0.15s">
+                <input type="checkbox" ${isSelected ? 'checked' : ''} onchange="toggleWorker('${w.id}')" style="display:none">
+                <div style="width:20px;height:20px;border-radius:5px;border:2px solid ${isSelected ? 'var(--brand-primary)' : 'var(--border)'};background:${isSelected ? 'var(--brand-primary)' : 'transparent'};display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.15s">
+                  ${isSelected ? `<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" width="11" height="11"><polyline points="20 6 9 17 4 12"/></svg>` : ''}
+                </div>
+                <div style="flex:1">
+                  <p style="font-size:var(--font-size-sm);font-weight:600;color:var(--text-primary);margin:0">${w.name}</p>
+                  <p style="font-size:var(--font-size-xs);color:var(--text-muted);margin:0">${w.trade} · ${w.cert}</p>
+                </div>
+                ${isSelected ? `<svg viewBox="0 0 24 24" fill="none" stroke="var(--brand-primary)" stroke-width="2" width="16" height="16"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>` : ''}
+              </label>
+            `;
+  }).join('')}
+        </div>
+        ${selectedWorkers.length > 0 ? `<p style="font-size:var(--font-size-xs);color:var(--brand-primary);font-weight:600;margin-top:var(--space-2)">${selectedWorkers.length} worker${selectedWorkers.length > 1 ? 's' : ''} selected</p>` : ''}
+      </div>
     </div>
   `;
 }
+
 
 function getLocationGPS() {
   saveWizardField('location', 'GPS: 25.2048° N, 55.2708° E');
   renderPage('create-permit');
 }
+
+function toggleWorker(workerId) {
+  const workers = APP_STATE.wizard.data.workers || [];
+  const idx = workers.indexOf(workerId);
+  if (idx === -1) {
+    workers.push(workerId);
+  } else {
+    workers.splice(idx, 1);
+  }
+  APP_STATE.wizard.data.workers = workers;
+  renderPage('create-permit');
+}
+
 
 // ============================================
 // STEP 3: AI ANALYSIS
@@ -653,6 +723,7 @@ function submitPermit() {
     startDate: data.startDate || new Date().toISOString().split('T')[0],
     description: data.description,
     competentPerson: data.competentPerson,
+    workers: data.workers || [],
     createdAt: new Date().toISOString(),
     auditLog: []
   };
@@ -674,10 +745,13 @@ function submitPermit() {
     location: '',
     zone: '',
     permitType: null,
+    startDate: '',
+    endDate: '',
     startTime: '',
     endTime: '',
     rams: null,
     competentPerson: null,
+    workers: [],
     simopsConflicts: []
   };
 

@@ -32,10 +32,13 @@ const APP_STATE = {
       location: '',
       zone: '',
       permitType: null, // Confirmed type
+      startDate: '',
+      endDate: '',
       startTime: '',
       endTime: '',
       rams: null,
       competentPerson: null, // Watcher
+      workers: [], // Selected workers
       simopsConflicts: []
     }
   },
@@ -211,6 +214,18 @@ const PTW_DATA = {
     'Zone D - West Wing', 'Zone E - Basement', 'Zone F - Roof Level',
     'Zone G - Plant Room', 'Zone H - Loading Bay', 'Zone I - Substation',
     'Zone J - Perimeter', 'Zone K - Central Core', 'Zone L - Parking'
+  ],
+
+  // Workers
+  workers: [
+    { id: 'WRK001', name: 'Ali Hassan', trade: 'Welder', cert: 'CSCS Blue' },
+    { id: 'WRK002', name: 'Raj Kumar', trade: 'Electrician', cert: 'CSCS Gold' },
+    { id: 'WRK003', name: 'Tom Bradley', trade: 'Scaffolder', cert: 'CSCS Green' },
+    { id: 'WRK004', name: 'Maria Santos', trade: 'Plumber', cert: 'CSCS Blue' },
+    { id: 'WRK005', name: 'Kwame Mensah', trade: 'Labourer', cert: 'CSCS Green' },
+    { id: 'WRK006', name: 'Lena Fischer', trade: 'Safety Officer', cert: 'CSCS Gold' },
+    { id: 'WRK007', name: 'James O\'Brien', trade: 'Rigger', cert: 'CSCS Blue' },
+    { id: 'WRK008', name: 'Priya Nair', trade: 'Technician', cert: 'CSCS Gold' }
   ],
 
   // Contractors
