@@ -5,16 +5,16 @@
 
 :root {
   /* Brand Color Palette */
-  --brand-primary: #113C40;
-  /* Deep Teal */
-  --brand-primary-dark: #0A2629;
+  --brand-primary: #456DB3;
+  /* Deep Blue */
+  --brand-primary-dark: #375994;
   --brand-secondary: #D4B995;
   /* Earth Gold */
   --brand-accent: #E63946;
   /* Safety Red (kept for alerts) */
 
-  --brand-gradient: linear-gradient(135deg, #113C40 0%, #1E5055 100%);
-  --brand-gradient-light: linear-gradient(135deg, #2C6E75 0%, #113C40 100%);
+  --brand-gradient: linear-gradient(135deg, #456DB3 0%, #304e82 100%);
+  --brand-gradient-light: linear-gradient(135deg, #5b84ce 0%, #456DB3 100%);
 
   /* Safety Colors (Adjusted for Light Theme) */
   --danger: #D32F2F;
@@ -53,8 +53,8 @@
   --gray-900: #1C1917;
 
   /* Backgrounds */
-  --bg-app: #F4F2ED;
-  /* Warm Beige */
+  --bg-app: #EDF1F8;
+  /* Light Gray Blue */
   --bg-surface: #FFFFFF;
   /* White */
   --bg-elevated: #FFFFFF;
@@ -83,15 +83,15 @@
   /* Warm Gray 200 */
   --border-strong: #D6D3D1;
   /* Warm Gray 300 */
-  --border-focus: #113C40;
-  /* Deep Teal */
+  --border-focus: #456DB3;
+  /* Deep Blue */
 
   /* Shadows (Subtler for Light Theme) */
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
   --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
   --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-  --shadow-brand: 0 4px 14px rgba(17, 60, 64, 0.25);
+  --shadow-brand: 0 4px 14px rgba(69, 109, 179, 0.25);
 
   /* Spacing */
   --space-1: 4px;

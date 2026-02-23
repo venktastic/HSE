@@ -3,7 +3,7 @@
 // ============================================
 
 function renderDashboard() {
-  const dateStr = 'Monday, 24 February 2026';
+  const dateStr = 'Tuesday, 24 February 2026';
 
   const active = PTW_DATA.permits.filter(p => p.status === 'ACTIVE').length;
   const approved = PTW_DATA.permits.filter(p => p.status === 'APPROVED').length;

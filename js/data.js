@@ -37,7 +37,7 @@ const APP_STATE = {
       startTime: '',
       endTime: '',
       rams: null,
-      competentPerson: null, // Watcher
+      competentPerson: null, // Competent Person
       workers: [], // Selected workers
       simopsConflicts: []
     }
@@ -45,7 +45,7 @@ const APP_STATE = {
   notifications: [
     { id: 1, text: "Permit PTW-2026-0142 approved", time: "2 mins ago", read: false },
     { id: 2, text: "SIMOPS Alert in Zone C", time: "1 hour ago", read: false },
-    { id: 3, text: "Watcher check-in overdue", time: "3 hours ago", read: true }
+    { id: 3, text: "Competent Person check-in overdue", time: "3 hours ago", read: true }
   ],
   pageHistory: [] // Track navigation history
 };
@@ -258,7 +258,7 @@ const PTW_DATA = {
       zone: 'Zone C - East Wing',
       contractor: 'Apex Construction Ltd',
       supervisor: 'Mike Thompson',
-      competentPerson: 'user_003', // Sarah Connor (Watcher)
+      competentPerson: 'user_003', // Sarah Connor (Competent Person)
       team: 'Welding Team Alpha (4 persons)',
       startDate: '2026-02-18',
       startTime: '08:00',

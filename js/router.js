@@ -123,7 +123,7 @@ function updateNavTitle(page) {
         'admin': 'Admin Settings',
         'qr-view': 'Permit View',
         'approver-inbox': 'Approval Inbox',
-        'watcher-dashboard': 'Watcher Dashboard',
+        'watcher-dashboard': 'Competent Person Dashboard',
         'active-permit': 'Active Permit'
     };
 

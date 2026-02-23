@@ -5,15 +5,15 @@
 // ============================================
 
 function renderWatcherDashboard() {
-    const myPermits = PTW_DATA.permits.filter(p =>
-        p.status === 'ACTIVE' &&
-        (p.competentPerson?.id === APP_STATE.user.id || p.competentPerson === APP_STATE.user.id) // Handle object or ID
-    );
+  const myPermits = PTW_DATA.permits.filter(p =>
+    p.status === 'ACTIVE' &&
+    (p.competentPerson?.id === APP_STATE.user.id || p.competentPerson === APP_STATE.user.id) // Handle object or ID
+  );
 
-    return `
+  return `
     <div class="page-content">
       <div class="section-header">
-        <h2 class="section-title">My Active Watch</h2>
+        <h2 class="section-title">My Active Duties</h2>
         <p class="section-subtitle">Permits assigned to you for monitoring</p>
       </div>
 
@@ -34,19 +34,19 @@ function renderWatcherDashboard() {
 }
 
 function renderEmptyWatcher() {
-    return `
+  return `
     <div class="empty-state">
       <div class="empty-icon" style="background:rgba(212, 185, 149, 0.2);color:var(--brand-secondary)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="48" height="48"><path d="M2 12h10"/><path d="M9 16v6"/><path d="M13 16v6"/><path d="M11 12l-5-5-1 1"/><path d="M11 12l5-5 1 1"/><circle cx="11" cy="7" r="2"/></svg>
       </div>
       <p class="empty-text">No Active Duties</p>
-      <p class="empty-subtext">You have no active permits assigned to watch right now.</p>
+      <p class="empty-subtext">You have no active permits assigned to monitor right now.</p>
     </div>
   `;
 }
 
 function renderWatcherCards(permits) {
-    return `
+  return `
     <div class="permit-list">
       ${permits.map(permit => `
         <div class="permit-card" onclick="navigateTo('active-permit', { permitId: '${permit.id}' })">
@@ -76,7 +76,7 @@ function renderWatcherCards(permits) {
 }
 
 function showStopWorkModal(permitId) {
-    showModal(`
+  showModal(`
       <div class="modal-overlay" id="active-modal">
         <div class="modal-sheet">
           <div class="modal-handle"></div>

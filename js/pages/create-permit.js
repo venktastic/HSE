@@ -9,7 +9,7 @@ function renderCreatePermit() {
   const data = APP_STATE.wizard.data;
 
   // Updated Step Labels for new Flow
-  const stepLabels = ['Capture', 'Details', 'AI Scan', 'RAMS', 'Watcher', 'SIMOPS', 'Submit'];
+  const stepLabels = ['Capture', 'Details', 'AI Scan', 'RAMS', 'Competent Person', 'SIMOPS', 'Submit'];
 
   const progressHTML = `
     <div class="progress-steps" style="overflow-x:auto;padding-bottom:10px">
@@ -63,7 +63,7 @@ function getStepTitle(step) {
     2: 'Work Details',
     3: 'AI Risk Analysis',
     4: 'RAMS & Controls',
-    5: 'Assign Watcher',
+    5: 'Assign Competent Person',
     6: 'SIMOPS Check',
     7: 'Review & Submit'
   };
@@ -76,7 +76,7 @@ function getStepSubtitle(step) {
     2: 'Describe the work and location',
     3: 'Review AI-detected risks and permit type',
     4: 'Link Risk Assessment and Method Statement',
-    5: 'Nominate a Competent Person / Watcher',
+    5: 'Nominate a Competent Person',
     6: 'Check for conflicting activities',
     7: 'Confirm details and submit for approval'
   };
@@ -243,18 +243,18 @@ function renderStep2(data) {
           ${PTW_DATA.workers.map((w, i) => {
     const isSelected = selectedWorkers.includes(w.id);
     return `
-              <label style="display:flex;align-items:center;gap:12px;padding:10px 14px;cursor:pointer;background:${isSelected ? 'rgba(30,90,95,0.08)' : 'transparent'};border-bottom:${i < PTW_DATA.workers.length - 1 ? '1px solid var(--border)' : 'none'};transition:background 0.15s">
-                <input type="checkbox" ${isSelected ? 'checked' : ''} onchange="toggleWorker('${w.id}')" style="display:none">
-                <div style="width:20px;height:20px;border-radius:5px;border:2px solid ${isSelected ? 'var(--brand-primary)' : 'var(--border)'};background:${isSelected ? 'var(--brand-primary)' : 'transparent'};display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.15s">
-                  ${isSelected ? `<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" width="11" height="11"><polyline points="20 6 9 17 4 12"/></svg>` : ''}
-                </div>
-                <div style="flex:1">
-                  <p style="font-size:var(--font-size-sm);font-weight:600;color:var(--text-primary);margin:0">${w.name}</p>
-                  <p style="font-size:var(--font-size-xs);color:var(--text-muted);margin:0">${w.trade} · ${w.cert}</p>
-                </div>
-                ${isSelected ? `<svg viewBox="0 0 24 24" fill="none" stroke="var(--brand-primary)" stroke-width="2" width="16" height="16"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>` : ''}
-              </label>
-            `;
+      <label style="display:flex;align-items:center;gap:12px;padding:10px 14px;cursor:pointer;background:${isSelected ? 'rgba(69,109,179,0.08)' : 'transparent'};border-bottom:${i < PTW_DATA.workers.length - 1 ? '1px solid var(--border)' : 'none'};transition:background 0.15s">
+        <input type="checkbox" ${isSelected ? 'checked' : ''} onchange="toggleWorker('${w.id}')" style="display:none">
+        <div style="width:20px;height:20px;border-radius:5px;border:2px solid ${isSelected ? 'var(--brand-primary)' : 'var(--border)'};background:${isSelected ? 'var(--brand-primary)' : 'transparent'};display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.15s">
+          ${isSelected ? `<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" width="11" height="11"><polyline points="20 6 9 17 4 12"/></svg>` : ''}
+        </div>
+        <div style="flex:1">
+          <p style="font-size:var(--font-size-sm);font-weight:600;color:var(--text-primary);margin:0">${w.name}</p>
+          <p style="font-size:var(--font-size-xs);color:var(--text-muted);margin:0">${w.trade} · ${w.cert}</p>
+        </div>
+        ${isSelected ? `<svg viewBox="0 0 24 24" fill="none" stroke="var(--brand-primary)" stroke-width="2" width="16" height="16"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>` : ''}
+    </label>
+    `;
   }).join('')}
         </div>
         ${selectedWorkers.length > 0 ? `<p style="font-size:var(--font-size-xs);color:var(--brand-primary);font-weight:600;margin-top:var(--space-2)">${selectedWorkers.length} worker${selectedWorkers.length > 1 ? 's' : ''} selected</p>` : ''}
@@ -362,12 +362,13 @@ function renderStep3(data) {
 function runAIAnalysis() {
   setTimeout(() => {
     // Determine mock result based on description (simple keyword check)
+    // Hardcode to Hot Works per user request
+    let result = MOCK_AI_DATA.welding;
     const desc = APP_STATE.wizard.data.description.toLowerCase();
-    let result = MOCK_AI_DATA.default;
 
-    if (desc.includes('weld') || desc.includes('fire') || desc.includes('cut')) result = MOCK_AI_DATA.welding;
-    else if (desc.includes('height') || desc.includes('scaffold') || desc.includes('roof')) result = MOCK_AI_DATA.height;
-    else if (desc.includes('confined') || desc.includes('tank')) result = MOCK_AI_DATA.confined;
+    // if (desc.includes('weld') || desc.includes('fire') || desc.includes('cut')) result = MOCK_AI_DATA.welding;
+    // else if (desc.includes('height') || desc.includes('scaffold') || desc.includes('roof')) result = MOCK_AI_DATA.height;
+    // else if (desc.includes('confined') || desc.includes('tank')) result = MOCK_AI_DATA.confined;
 
     APP_STATE.wizard.data.aiAnalysis = {
       detectedType: result.type,
@@ -426,7 +427,7 @@ function renderStep4(data) {
     <div style="display:flex;flex-direction:column;gap:var(--space-4)">
 
       <!-- ── RAMS SECTION ─────────────────────────── -->
-      <div class="card" style="border:2px solid var(--brand-primary);background:linear-gradient(135deg,rgba(30,90,95,0.07) 0%,transparent 100%)">
+      <div class="card" style="border:2px solid var(--brand-primary);background:linear-gradient(135deg,rgba(69,109,179,0.07) 0%,transparent 100%)">
         <div class="card-body">
           <div style="display:flex;align-items:center;gap:10px;margin-bottom:var(--space-3)">
             <div style="width:36px;height:36px;background:var(--brand-primary);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
@@ -439,8 +440,7 @@ function renderStep4(data) {
             ${data.rams ? `<span class="badge badge-success" style="margin-left:auto">✓ Attached</span>` : `<span class="badge" style="margin-left:auto;background:var(--warning-bg);color:var(--warning)">Required</span>`}
           </div>
 
-          <!-- Upload CTA -->
-          <label style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:14px;background:var(--brand-primary);color:white;border-radius:10px;cursor:pointer;font-weight:600;font-size:var(--font-size-sm);margin-bottom:var(--space-3);box-shadow:0 4px 14px rgba(30,90,95,0.35)">
+          <label style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:14px;background:var(--brand-primary);color:white;border-radius:10px;cursor:pointer;font-weight:600;font-size:var(--font-size-sm);margin-bottom:var(--space-3);box-shadow:0 4px 14px rgba(69,109,179,0.35)">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="20" height="20"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>
             Upload RAMS Document
             <input type="file" accept=".pdf,.doc,.docx" onchange="handleRamsUpload(this)" style="display:none">
@@ -582,22 +582,22 @@ function markAllChecklistItems() {
 }
 
 // ============================================
-// STEP 5: ASSIGN WATCHER
+// STEP 5: ASSIGN COMPETENT PERSON
 // ============================================
 function renderStep5(data) {
   // Correctly mapping data to 'competentPerson' field
   return `
     <div style="display:flex;flex-direction:column;gap:var(--space-4)">
       <h3 style="font-size:var(--font-size-lg)">Nominate Competent Person</h3>
-      <p style="color:var(--text-secondary)">Assign a designated Watcher/Standby person for this high-risk activity.</p>
+      <p style="color:var(--text-secondary)">Assign a designated Competent Person for this high-risk activity.</p>
       
       <div class="card">
         <div class="form-group">
-          <label class="form-label">Select Watcher</label>
+          <label class="form-label">Select Competent Person</label>
           <select class="form-select" onchange="saveWizardField('competentPerson', this.value)">
              <option value="">Select person...</option>
              ${USERS.filter(u => u.role === 'WATCHER').map(u => `
-               <option value="${u.id}" ${data.competentPerson === u.id ? 'selected' : ''}>${u.name} (Watcher)</option>
+               <option value="${u.id}" ${data.competentPerson === u.id ? 'selected' : ''}>${u.name} (Competent Person)</option>
              `).join('')}
           </select>
         </div>
@@ -608,7 +608,7 @@ function renderStep5(data) {
            <div class="user-avatar" style="width:40px;height:40px;font-size:16px">SC</div>
            <div>
               <p style="font-weight:700">Sarah Connor</p>
-              <p style="font-size:12px;color:var(--text-muted)">Certified Fire Watch</p>
+              <p style="font-size:12px;color:var(--text-muted)">Certified Competent Person</p>
            </div>
            <span class="badge badge-success" style="margin-left:auto">Available</span>
         </div>
@@ -678,7 +678,7 @@ function renderStep7(data) {
           <h3 style="font-size:var(--font-size-md);margin-bottom:var(--space-3)">Final Review</h3>
           <div class="detail-row"><span class="detail-key">Type</span> <span>${data.aiAnalysis.detectedType || 'General'}</span></div>
           <div class="detail-row"><span class="detail-key">Zone</span> <span>${data.zone}</span></div>
-          <div class="detail-row"><span class="detail-key">Watcher</span> <span>${data.competentPerson ? 'Assigned' : 'None'}</span></div>
+          <div class="detail-row"><span class="detail-key">Competent Person</span> <span>${data.competentPerson ? 'Assigned' : 'None'}</span></div>
           <div class="detail-row"><span class="detail-key">RAMS</span> <span style="color:var(--success)">Attached</span></div>
        </div>
     </div>
